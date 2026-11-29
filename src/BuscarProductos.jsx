@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import axios from "axios";
 import config from "./config";
 import useSubdomain from "./hooks/useSubdomain";
+import ProductSortSelect from "./components/ProductSortSelect";
 import ProductCard from "./ProductCard";
 
 const normalizeQ = (s = "") =>
@@ -20,6 +21,7 @@ export default function BuscarProductos() {
     return qs.get("q") || "";
   });
 
+  const [sort, setSort] = useState("");
   const [productos, setProductos] = useState([]);
   const [page, setPage]       = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -42,15 +44,15 @@ export default function BuscarProductos() {
     setPage(1);
     setHasMore(true);
     setLoading(false);
+    canLoadRef.current = true;
     try { window.scrollTo({ top: 0, behavior: "instant" }); } catch {}
-  }, [query, subdomain]);
+  }, [query, subdomain, sort]);
 
   // fetch (solo cuando cambian subdominio/query/página)
   useEffect(() => {
     const q = normalizeQ(query);
     if (!subdomain || !q) return;
-    if (loading) return;
-    if (!hasMore && page > 1) return;
+
 
     const seq = ++reqSeqRef.current;
     const controller = new AbortController();
@@ -60,7 +62,7 @@ export default function BuscarProductos() {
       try {
         const res = await axios.get(
           `${config.apiBaseUrl}/tienda/${subdomain}/buscar-productos`,
-          { params: { q, page }, signal: controller.signal }
+          { params: { q, page, sort }, signal: controller.signal }
         );
 
         if (seq !== reqSeqRef.current) return;
@@ -110,7 +112,7 @@ export default function BuscarProductos() {
     })();
 
     return () => controller.abort();
-  }, [subdomain, query, page]);
+  }, [subdomain, query, page, sort]);
 
   // IntersectionObserver (no reactiva cuando no hay más)
   useEffect(() => {
@@ -129,7 +131,7 @@ export default function BuscarProductos() {
 
     io.observe(el);
     return () => io.disconnect();
-  }, [hasMore, loading, query, subdomain]);
+  }, [hasMore, loading, query, subdomain, sort]);
 
   const trimmed = query.trim();
   const showEmpty = !loading && trimmed !== "" && productos.length === 0;
@@ -144,6 +146,7 @@ export default function BuscarProductos() {
         <div className="alert alert-info">Escribí algo para buscar.</div>
       ) : (
         <>
+          <ProductSortSelect value={sort} onChange={setSort} />
           {productos.length > 0 && (
             <div className="d-flex flex-wrap justify-content-center gap-3">
               {productos.map((p) => (

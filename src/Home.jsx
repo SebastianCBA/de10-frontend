@@ -4,11 +4,13 @@ import { Link, useOutletContext } from "react-router-dom";
 import axios from "axios";
 import config from "./config";
 import useSubdomain from "./hooks/useSubdomain";
+import ProductSortSelect from "./components/ProductSortSelect";
 import ProductCard from "./ProductCard";
 import { FaWhatsapp } from "react-icons/fa";
 import { Helmet } from "react-helmet-async";
 
 function Home() {
+  const [sort, setSort] = useState("");
   const subdomain = useSubdomain();
   const outlet = useOutletContext();
   const tienda = outlet?.tienda ?? null;
@@ -20,8 +22,7 @@ function Home() {
   const [categorias, setCategorias] = useState([]); // solo raíces
 
   const sentinelRef = useRef(null);
-  const isFetchingRef = useRef(false);
-  const initKeyRef = useRef(null);
+  const requestRef = useRef(null);
   const hasMore = page <= lastPage;
 
   const mergeDedup = (prev, next) => {
@@ -31,66 +32,58 @@ function Home() {
     return merged;
   };
 
-  const cargarProductos = useCallback(
-    async (p) => {
-      if (isFetchingRef.current) return;
-      if (p > lastPage) return;
-      isFetchingRef.current = true;
-      setLoading(true);
-      try {
-        const res = await axios.get(
-          `${config.apiBaseUrl}/tienda/${subdomain}/productos-inicio`,
-          { params: { page: p, per_page: 6 } }
-        );
-        const payload = res?.data ?? {};
-        const rows = Array.isArray(payload.data) ? payload.data : [];
-        const current =
-          payload?.meta?.current_page ?? payload?.current_page ?? p;
-        const last =
-          payload?.meta?.last_page ?? payload?.last_page ?? current;
-
-        setProductos((prev) => mergeDedup(prev, rows));
-        setPage(current + 1);
-        setLastPage(last);
-      } catch (e) {
-        console.error(e);
-      } finally {
+  const cargarProductos = useCallback(async (p) => {
+    if (!subdomain || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setLoading(true);
+    try {
+      const res = await axios.get(
+        `${config.apiBaseUrl}/tienda/${subdomain}/productos-inicio`,
+        { params: { page: p, per_page: 6, sort }, signal: controller.signal }
+      );
+      if (requestRef.current !== controller) return;
+      const payload = res?.data ?? {};
+      const rows = Array.isArray(payload.data) ? payload.data : [];
+      const current = payload?.meta?.current_page ?? payload?.current_page ?? p;
+      const last = payload?.meta?.last_page ?? payload?.last_page ?? current;
+      setProductos(prev => p === 1 ? rows : mergeDedup(prev, rows));
+      setPage(current + 1);
+      setLastPage(last);
+    } catch (e) {
+      if (!controller.signal.aborted) { console.error(e); setLastPage(0); }
+    } finally {
+      if (requestRef.current === controller) {
+        requestRef.current = null;
         setLoading(false);
-        isFetchingRef.current = false;
       }
-    },
-    [subdomain, lastPage]
-  );
+    }
+  }, [subdomain, sort]);
 
   useEffect(() => {
-    if (!subdomain) return;
-    const key = `init-${subdomain}`;
-    if (initKeyRef.current === key) return;
-    initKeyRef.current = key;
-
     setProductos([]);
     setPage(1);
     setLastPage(1);
     cargarProductos(1);
+    return () => {
+      requestRef.current?.abort();
+      requestRef.current = null;
+    };
+  }, [cargarProductos]);
 
-    axios
-      .get(`${config.apiBaseUrl}/tienda/${subdomain}/categorias`)
-      .then((r) => setCategorias(Array.isArray(r.data) ? r.data : []))
+  useEffect(() => {
+    if (!subdomain) return;
+    axios.get(`${config.apiBaseUrl}/tienda/${subdomain}/categorias`)
+      .then(r => setCategorias(Array.isArray(r.data) ? r.data : []))
       .catch(() => setCategorias([]));
-  }, [subdomain, cargarProductos]);
+  }, [subdomain]);
 
   useEffect(() => {
     const el = sentinelRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const first = entries[0];
-        if (first.isIntersecting && !loading && hasMore) {
-          cargarProductos(page);
-        }
-      },
-      { rootMargin: "400px 0px" }
-    );
+    if (!el || loading || !hasMore) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) cargarProductos(page);
+    }, { rootMargin: "400px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [page, hasMore, loading, cargarProductos]);
@@ -178,7 +171,8 @@ function Home() {
         </div>
       )}
 
-      <h4 className="mb-4">Últimos productos agregados</h4>
+      <h4 className="mb-3">{sort && sort !== "newest" ? "Productos" : "Últimos productos agregados"}</h4>
+      <ProductSortSelect value={sort} onChange={setSort} />
 
       <div className="row">
         {productos.map((producto) => (

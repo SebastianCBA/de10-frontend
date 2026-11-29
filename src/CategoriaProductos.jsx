@@ -11,6 +11,7 @@ import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import config from "./config";
 import useSubdomain from "./hooks/useSubdomain";
+import ProductSortSelect from "./components/ProductSortSelect";
 import ProductCard from "./ProductCard";
 
 function CategoriaProductos() {
@@ -21,6 +22,7 @@ function CategoriaProductos() {
   const [categorias, setCategorias] = useState([]);
   const [categoriaActual, setCategoriaActual] = useState(null);
 
+  const [sort, setSort] = useState("");
   const [productos, setProductos] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -60,19 +62,19 @@ function CategoriaProductos() {
     try {
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch {}
-  }, [id]);
+  }, [id, subdomain, sort]);
 
   /* ====== Fetch paginado ====== */
   useEffect(() => {
     if (!subdomain || !id) return;
 
     const controller = new AbortController();
-    const seq = reqSeqRef.current;
+    const seq = ++reqSeqRef.current;
     setLoading(true);
 
     axios
       .get(`${config.apiBaseUrl}/tienda/${subdomain}/categoria/${id}/productos`, {
-        params: { page },
+        params: { page, sort },
         signal: controller.signal,
       })
       .then((res) => {
@@ -103,13 +105,13 @@ function CategoriaProductos() {
       });
 
     return () => controller.abort();
-  }, [subdomain, id, page]);
+  }, [subdomain, id, page, sort]);
 
   /* ====== Infinite scroll ====== */
   const loaderRef = useCallback(
     (node) => {
-      if (loading) return;
       if (observer.current) observer.current.disconnect();
+      if (!node || loading || !hasMore) return;
 
       observer.current = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && hasMore) setPage((p) => p + 1);
@@ -184,6 +186,7 @@ function CategoriaProductos() {
         </>
       )}
 
+      <ProductSortSelect value={sort} onChange={setSort} />
       {inicialCargando ? (
         <div className="text-center py-4">
           <div className="spinner-border text-primary" role="status"></div>

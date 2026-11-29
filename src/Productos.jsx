@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
+import ProductSortSelect from "./components/ProductSortSelect";
 import Layout from "./Layout";
 import axios from "axios";
 import config from "./config";
@@ -10,6 +11,8 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 function Productos() {
   const [productos, setProductos] = useState([]);
   const [busquedaTabla, setBusquedaTabla] = useState("");
+  const [sort, setSort] = useState("");
+  const listSeq = useRef(0);
 
   // Modal “buscar/agregar por código”
   const [modalVisible, setModalVisible] = useState(false);
@@ -55,10 +58,12 @@ function Productos() {
   const lastQueryId = useRef(0);
 
   // === Cargar productos ===
-  const cargarProductos = async (pagina = 1, query = "") => {
+  const cargarProductos = async (pagina = 1, query = busquedaTabla) => {
+    const seq = ++listSeq.current;
+    if (pagina === 1) setPage(1);
     setCargando(true);
     try {
-      const params = new URLSearchParams({ page: String(pagina) });
+      const params = new URLSearchParams({ page: String(pagina), sort });
       const q = query.trim();
       if (q) params.set("q", q);
 
@@ -66,6 +71,7 @@ function Productos() {
         `${config.apiBaseUrl}/my-products?${params.toString()}`,
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );
+      if (seq !== listSeq.current) return;
       if (pagina === 1) {
         setProductos(res.data.data);
       } else {
@@ -73,14 +79,18 @@ function Productos() {
       }
       setHasMore(res.data.current_page < res.data.last_page);
     } catch {
+      if (seq !== listSeq.current) return;
       setMensajeError("Error al cargar los productos.");
       setTimeout(() => setMensajeError(""), 3000);
     } finally {
-      setCargando(false);
+      if (seq === listSeq.current) setCargando(false);
     }
   };
 
   useEffect(() => {
+    listSeq.current += 1;
+    setProductos([]);
+    setHasMore(false);
     setPage(1);
 
     if (busquedaTablaTimer.current) clearTimeout(busquedaTablaTimer.current);
@@ -94,7 +104,7 @@ function Productos() {
     return () => {
       if (busquedaTablaTimer.current) clearTimeout(busquedaTablaTimer.current);
     };
-  }, [busquedaTabla]);
+  }, [busquedaTabla, sort]);
 
   useEffect(() => {
     if (page > 1) cargarProductos(page, busquedaTabla);
@@ -103,8 +113,8 @@ function Productos() {
   // Infinite scroll
   const lastProductRef = useCallback(
     (node) => {
-      if (cargando) return;
       if (observer.current) observer.current.disconnect();
+      if (!node || cargando || buscandoTabla || !hasMore) return;
       observer.current = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && hasMore) {
           setPage((prevPage) => prevPage + 1);
@@ -112,7 +122,7 @@ function Productos() {
       });
       if (node) observer.current.observe(node);
     },
-    [cargando, hasMore]
+    [cargando, hasMore, buscandoTabla]
   );
 
   // La búsqueda principal del dashboard ahora se resuelve contra backend.
@@ -368,6 +378,7 @@ function Productos() {
           )}
         </div>
 
+        <ProductSortSelect value={sort} onChange={setSort} />
         <div className="row">
           {productosFiltrados.length > 0 ? (
             productosFiltrados.map((producto, index) => (
