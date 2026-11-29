@@ -182,8 +182,8 @@ function MiTienda() {
           Completá la información básica y cómo querés que se vea tu tienda.
         </p>
 
-        <div className="mb-4">
-          <button type="button" className="btn btn-outline-primary" onClick={() => setShowQR(true)}>
+        <div className="mb-4 text-center">
+          <button type="button" className="btn btn-primary text-white" onClick={() => setShowQR(true)}>
             <i className="bi bi-qr-code me-2" aria-hidden="true" />Código QR de mi tienda
           </button>
         </div>

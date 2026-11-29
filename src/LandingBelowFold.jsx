@@ -152,6 +152,50 @@ useEffect(() => {
         </div>
       </section>
 
+      {/* CÓDIGOS QR: del local a la tienda digital */}
+      <section className="section py-5" id="codigos-qr">
+        <div className="container">
+          <div className="rounded-4 border p-4 p-md-5" style={{ background: "#fff8f2", borderColor: "#ffe0c8" }}>
+            <div className="text-center mb-4">
+              <span className="text-uppercase small fw-bold" style={{ color: "#a64913", letterSpacing: ".12em" }}>
+                <i className="bi bi-qr-code me-2" aria-hidden="true" />Códigos QR incluidos
+              </span>
+              <h2 className="mt-3 mb-3">Conectá tu negocio físico con tu tienda online</h2>
+              <p className="text-muted mx-auto mb-0" style={{ maxWidth: 720 }}>
+                Generá y descargá el código QR de tu tienda y de cada uno de tus productos directamente desde tu panel de administración.
+              </p>
+            </div>
+            <div className="row g-3 g-md-4">
+              <div className="col-12 col-md-6">
+                <div className="bg-white rounded-4 border p-3 p-md-4 h-100">
+                  <div className="d-flex align-items-center gap-3 mb-3">
+                    <span className="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style={{ width: 56, height: 56, background: "#fff0e3", color: "#a64913" }}>
+                      <i className="bi bi-shop fs-3" aria-hidden="true" />
+                    </span>
+                    <h3 className="h5 fw-bold mb-0">Tu tienda, a un escaneo de distancia</h3>
+                  </div>
+                  <p className="mb-0 text-muted">Poné el QR de tu tienda en la vidriera, el mostrador o tus tarjetas personales. Tus clientes podrán recorrer todo tu catálogo desde su celular, incluso cuando tu negocio esté cerrado.</p>
+                </div>
+              </div>
+              <div className="col-12 col-md-6">
+                <div className="bg-white rounded-4 border p-3 p-md-4 h-100">
+                  <div className="d-flex align-items-center gap-3 mb-3">
+                    <span className="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style={{ width: 56, height: 56, background: "#fff0e3", color: "#a64913" }}>
+                      <i className="bi bi-upc-scan fs-3" aria-hidden="true" />
+                    </span>
+                    <h3 className="h5 fw-bold mb-0">Un QR para cada producto</h3>
+                  </div>
+                  <p className="mb-0 text-muted">Colocá el QR en la etiqueta de cada producto. Tus clientes podrán consultar el precio actualizado, las fotos y los detalles sin necesidad de preguntarte. Si cambiás el precio, no hace falta volver a imprimir el QR.</p>
+                </div>
+              </div>
+            </div>
+            <div className="text-center mt-4">
+              <Link to="/registro" className="btn btn-primary btn-lg mw-100">Creá tu tienda con códigos QR</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* EJEMPLO REAL */}
       <section
         className="section example-real"

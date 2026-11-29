@@ -64,9 +64,9 @@ export default function QRCodeModal({ endpoint, name, onClose }) {
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="modal-content">
-        <div className="modal-header px-3 py-3 border-bottom">
+        <div className="modal-header d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
           <h5 className="modal-title" id="qr-modal-title"><i className="bi bi-qr-code me-2" aria-hidden="true" />Código QR</h5>
-          <button type="button" className="btn-close" aria-label="Cerrar" onClick={onClose} autoFocus />
+          <button type="button" className="btn-close ms-auto" aria-label="Cerrar" onClick={onClose} autoFocus />
         </div>
         <div className="modal-body text-center p-3">
           <h6 className="mb-3 text-break">{name}</h6>
