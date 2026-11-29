@@ -15,7 +15,7 @@ import "./landingAssets/css/style.css";
 //import "./landingAssets/vendors/bootstrap/bootstrap.bundle.min.js";
 import { Helmet } from "react-helmet-async";
 const LandingBelowFold = lazy(() => import("./LandingBelowFold"));
-const HeroDesktopSlider = lazy(() => import("./HeroDesktopSlider"));
+const HeroStorePreview = lazy(() => import("./HeroStorePreview"));
 
 // Libs JS
 //import GLightbox from "glightbox";
@@ -34,7 +34,6 @@ export default function Landing() {
   // A/B test de titulares del HERO
   // ------------------------------
   const [abVariant, setAbVariant] = useState("A");
-  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const qs = new URLSearchParams(window.location.search);
     const fromQuery = (qs.get("ab") || "").toUpperCase();
@@ -186,16 +185,6 @@ export default function Landing() {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
 
     useEffect(() => {
     let cancelled = false;
@@ -834,83 +823,9 @@ useEffect(() => {
                   data-aos="fade-in"
                   data-aos-delay="200"
                 >
-                {isMobile ? (
-                <div
-                    className="rounded-4 shadow"
-                    style={{
-                    maxWidth: 480,
-                    margin: "0 auto",
-                    border: `3px solid ${BRAND_ORANGE}`,
-                    borderRadius: 24,
-                    background: "#fff",
-                    minHeight: 420,
-                    padding: 28,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    }}
-                >
-                    <div className="d-flex align-items-center gap-3">
-                    <div
-                        className="rounded-3 d-flex align-items-center justify-content-center"
-                        style={{
-                        width: 56,
-                        height: 56,
-                        background: "#fff3ec",
-                        color: BRAND_ORANGE,
-                        }}
-                    >
-                        <i className="bi bi-bag fs-4"></i>
-                    </div>
-                    <div className="text-start">
-                        <h3 className="h5 mb-0">Catálogo listo para vender</h3>
-                        <small className="text-muted">
-                        Compartí tu link y recibí pedidos
-                        </small>
-                    </div>
-                    </div>
-
-                    <ul className="list-unstyled d-grid gap-2 mt-3 text-start">
-                    <li>
-                        <i
-                        className="bi bi-check-circle me-2"
-                        style={{ color: BRAND_ORANGE }}
-                        ></i>
-                        Carrito de compras
-                    </li>
-                    <li>
-                        <i
-                        className="bi bi-check-circle me-2"
-                        style={{ color: BRAND_ORANGE }}
-                        ></i>
-                        Pedidos por WhatsApp
-                    </li>
-                    <li>
-                        <i
-                        className="bi bi-check-circle me-2"
-                        style={{ color: BRAND_ORANGE }}
-                        ></i>
-                        Panel simple y moderno
-                    </li>
-                    </ul>
-
-                    <div className="text-end">
-                    <span
-                        className="badge rounded-pill"
-                        style={{
-                        backgroundColor: "#e8fff5",
-                        color: "#198754",
-                        }}
-                    >
-                        Rápido de configurar
-                    </span>
-                    </div>
-                </div>
-                ) : (
-                <Suspense fallback={null}>
-                    <HeroDesktopSlider BRAND_ORANGE={BRAND_ORANGE} />
-                </Suspense>
-                )}
+                  <Suspense fallback={<div style={{ minHeight: 360 }} />}>
+                    <HeroStorePreview />
+                  </Suspense>
                 </div>
               </div>
             </div>

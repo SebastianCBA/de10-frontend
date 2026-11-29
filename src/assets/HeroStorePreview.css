@@ -1,0 +1,25 @@
+.de10-hero-preview{position:relative;isolation:isolate;max-width:530px;margin:0 auto;padding:18px 0 10px;min-width:0;color:#263344;text-align:left}
+.de10-preview-halo{position:absolute;z-index:-1;top:8%;left:8%;right:8%;height:80%;border-radius:50%;background:radial-gradient(ellipse,#ffe8d5 0%,#fff4eb 45%,transparent 75%);pointer-events:none}
+.de10-preview-phone{width: min(272px, 100%);margin:0 auto;padding:7px;background:#24313c;border-radius:34px;box-shadow:0 20px 45px #22304130,0 3px 10px #22304125}
+.de10-preview-screen{border-radius:27px;overflow:hidden;background:white;min-height:412px;display:flex;flex-direction:column}
+.de10-preview-status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:10px;font-weight:700;position:relative}
+.de10-preview-notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:67px;height:13px;background:#24313c;border-radius:12px}
+.de10-preview-shopbar{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid #f0efec}
+.de10-preview-shopicon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff0e4;color:#a64913;flex:none}
+.de10-preview-shopbar strong,.de10-preview-shopbar small{display:block;line-height:1.25}
+.de10-preview-shopbar strong{font-size:13px}.de10-preview-shopbar small{font-size:10px;color:#68717b}
+.de10-preview-intro{padding:14px 12px 9px;display:grid;gap:2px}.de10-preview-intro strong{font-size:14px;line-height:1.3}.de10-preview-intro span{font-size:10px;color:#68717b}
+.de10-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 12px;flex:1;align-content:start}
+.de10-preview-product{border:1px solid #ece9e6;border-radius:9px;overflow:hidden;background:#fff;min-width:0}
+.de10-preview-product img{display:block;width:100%;height:75px;object-fit:contain;background:#faf8f6}
+.de10-preview-product>div{padding:6px 7px}.de10-preview-product span,.de10-preview-product strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.5}.de10-preview-product strong{font-size:12px;color:#233344}
+.de10-preview-empty{grid-column:1/-1;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#faf7f4;border-radius:12px;color:#69727b;text-align:center;font-size:12px}.de10-preview-empty i{font-size:42px;color:#ad581f}
+.de10-preview-visit{display:block;text-align:center;border-radius:9px;background:#198754;color:white!important;text-decoration:none!important;font-size:12px;font-weight:700;padding:10px 6px;margin:4px 12px 8px}
+.de10-preview-homebar{height:4px;width:80px;background:#24313c;border-radius:4px;margin:6px auto 9px}
+.de10-preview-feature{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #f1e9e2;border-radius:13px;padding:10px;box-shadow:0 8px 25px #22304118;z-index:1;max-width:205px}
+.de10-preview-feature-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#fff0e4;color:#a64913;font-size:18px;flex:none}
+.de10-preview-feature strong,.de10-preview-feature small{display:block;line-height:1.35}.de10-preview-feature strong{font-size:12px;white-space:normal}.de10-preview-feature small{font-size:10px;color:#65707b;margin-top:2px}
+.de10-preview-qr{top:18%;right:0}.de10-preview-cart{top:52%;left:0}.de10-preview-wa{bottom:12%;right:0}.de10-preview-wa .de10-preview-feature-icon{color:#147648;background:#e5f8ee}
+.de10-preview-caption{text-align:center;font-size:11px;color:#69727b;margin-top:18px}
+@media(max-width:1199px) and (min-width:992px){.de10-preview-feature{max-width:165px;padding:8px;gap:6px}.de10-preview-feature-icon{width:28px;height:28px;font-size:15px}.de10-preview-feature strong{font-size:11px}.de10-preview-feature small{font-size:9px}}
+@media(max-width:575px){.de10-hero-preview{max-width:340px;padding-top:10px;display:grid;grid-template-columns:1fr;gap:8px}.de10-preview-phone{margin-bottom:8px}.de10-preview-feature{position:static;max-width:none;width:100%;padding:9px 12px}.de10-preview-feature strong{font-size:13px}.de10-preview-feature small{font-size:11px}.de10-preview-caption{margin-top:4px}}
