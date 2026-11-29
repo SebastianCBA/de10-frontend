@@ -158,7 +158,7 @@ export default function Suscripcion() {
         {!status?.active && (
           <>
             <p className="text-muted mb-4" style={{fontSize:"1.1rem"}}>
-              El costo es de <strong>AR$4990 mensuales</strong>.
+              El costo de una nueva suscripción es de <strong>AR$19.900 mensuales</strong>.
             </p>
             <button className="btn btn-primary" onClick={iniciarSuscripcion}>
               Suscribirme con Mercado Pago

@@ -294,7 +294,7 @@ export default function Landing() {
     }, []); 
 
   const formatPlanPrice = () => {
-    return geo?.pricing?.is_argentina ? "AR$4.990" : "US$3.99";
+    return geo?.pricing?.is_argentina ? "AR$19.900" : "US$3.99";
   };
 
     useEffect(() => {
