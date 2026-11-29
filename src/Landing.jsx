@@ -679,7 +679,7 @@ useEffect(() => {
           {/* HERO */}
           <section className="hero__v6 section" id="home">
             <div className="container">
-              <div className="row align-items-center flex-column-reverse flex-lg-row">
+              <div className="row align-items-center">
                 <div className="col-lg-6 mb-4 mb-lg-0">
                   <div className="row">
                     <div className="col-lg-12">
