@@ -28,8 +28,7 @@ export default function Landing() {
   const BRAND_ORANGE = "#ff6f2c";
 
   // 👉 Tiendas reales de ejemplo
-  const tiendaMain = "dantequilodran";
-  const tiendaAlt = "mawasdeportes";
+  const tiendasEjemplo = ["dantequilodran", "arielajoyas", "carnavefreshgo", "estacionperformance"];
 
   // ------------------------------
   // A/B test de titulares del HERO
@@ -226,65 +225,29 @@ export default function Landing() {
     };
     }, []);
   /* ============================================================
-     BLOQUE "EJEMPLO REAL" — fetch tienda + productos (2 tiendas)
+     BLOQUE "EJEMPLO REAL" — tiendas activas
   ============================================================ */
   const ejemploRef = useRef(null);
   const [shouldLoadEjemplo, setShouldLoadEjemplo] = useState(false);
   const [loadingEjemplo, setLoadingEjemplo] = useState(true);
 
-  const [exampleMain, setExampleMain] = useState({
-    shopName: "",
-    phone: "",
-    url: `https://${tiendaMain}.de10.app`,
-    logo: "",
-    items: [],
-  });
+  const [exampleStores, setExampleStores] = useState([]);
 
-  const [exampleAlt, setExampleAlt] = useState({
-    shopName: "",
-    phone: "",
-    url: `https://${tiendaAlt}.de10.app`,
-    logo: "",
-    items: [],
-  });
+  const fetchTiendaData = async (slug, signal) => {
+    const { data: tienda } = await axios.get(
+      `${config.apiBaseUrl}/tienda/${slug}`,
+      { signal, timeout: 10000 }
+    );
+    if (!tienda || !(Number(tienda.id) > 0) || !tienda.name) return null;
 
-  // Resolvedor de imágenes
-  const resolveImg = (src, type = "img") => {
-    if (!src) return "/images/og-image.jpg";
-    if (/^https?:\/\//i.test(src)) return src; // absoluto
-    if (type === "logo") return `/backend/storage/logos/${src}`; // logo relativo
-    return `/backend/storage/imgs/${src}`; // imágenes de productos
-  };
-
-  // helper para fetch de una tienda
-  const fetchTiendaData = async (slug) => {
-    const tiendaURL = `${config.apiBaseUrl}/tienda/${slug}`;
-    const { data: tienda } = await axios.get(tiendaURL);
-
-    const productosURL = `${config.apiBaseUrl}/tienda/${slug}/productos-inicio`;
-    const { data: prodResp } = await axios.get(productosURL, {
-      params: { per_page: 10 },
-    });
-
-    const rows = Array.isArray(prodResp?.data)
-      ? prodResp.data
-      : Array.isArray(prodResp)
-      ? prodResp
-      : [];
-
-    const items = rows.map((p) => ({
-      id: p.id || p.product_id,
-      name: p.nombre,
-      price: p.precio,
-      img: p.imagen || (Array.isArray(p.galeria) ? p.galeria[0] : null),
-    }));
-
+    const logo = typeof tienda.logo === "string" ? tienda.logo.trim() : "";
     return {
-      shopName: tienda?.name || tienda?.nombre || slug,
-      phone: tienda?.phone || "",
+      slug,
+      shopName: tienda.name,
+      phone: tienda.phone || "",
       url: `https://${slug}.de10.app`,
-      logo: tienda?.logo || "",
-      items,
+      logo: !logo ? "" : /^(https?:\/\/|\/)/i.test(logo)
+        ? logo : `/backend/storage/logos/${logo}`,
     };
   };
   const [geo, setGeo] = useState({
@@ -355,43 +318,26 @@ export default function Landing() {
 
 useEffect(() => {
   if (!shouldLoadEjemplo) return;
+  const controller = new AbortController();
 
-  let cancelled = false;
-
-  (async () => {
+  // Cada tienda se carga y publica de forma independiente.
+  let pending = tiendasEjemplo.length;
+  tiendasEjemplo.forEach(async (slug) => {
     try {
-      const [dataMain, dataAlt] = await Promise.all([
-        fetchTiendaData(tiendaMain),
-        fetchTiendaData(tiendaAlt),
-      ]);
-
-      if (!cancelled) {
-        setExampleMain(dataMain);
-        setExampleAlt(dataAlt);
-        setLoadingEjemplo(false);
+      const store = await fetchTiendaData(slug, controller.signal);
+      if (store && !controller.signal.aborted) {
+        setExampleStores(prev => [...prev.filter(item => item.slug !== slug), store]
+          .sort((a, b) => tiendasEjemplo.indexOf(a.slug) - tiendasEjemplo.indexOf(b.slug)));
       }
-    } catch (e) {
-      if (!cancelled) {
-        setExampleMain((prev) => ({
-          ...prev,
-          shopName: prev.shopName || "Tienda ejemplo",
-          phone: prev.phone || "",
-          items: prev.items || [],
-        }));
-        setExampleAlt((prev) => ({
-          ...prev,
-          shopName: prev.shopName || "Tienda ejemplo",
-          phone: prev.phone || "",
-          items: prev.items || [],
-        }));
-        setLoadingEjemplo(false);
-      }
+    } catch (error) {
+      if (!controller.signal.aborted) console.warn("No se pudo cargar tienda de ejemplo:", slug);
+    } finally {
+      pending -= 1;
+      if (!pending && !controller.signal.aborted) setLoadingEjemplo(false);
     }
-  })();
+  });
 
-  return () => {
-    cancelled = true;
-  };
+  return () => controller.abort();
 }, [shouldLoadEjemplo]);
 
 useEffect(() => {
@@ -975,11 +921,8 @@ useEffect(() => {
                 BRAND_ORANGE={BRAND_ORANGE}
                 formatPlanPrice={formatPlanPrice}
                 ejemploRef={ejemploRef}
-                shouldLoadEjemplo={shouldLoadEjemplo}
                 loadingEjemplo={loadingEjemplo}
-                exampleMain={exampleMain}
-                exampleAlt={exampleAlt}
-                resolveImg={resolveImg}
+                exampleStores={exampleStores}
             />
             </Suspense>
         </main>

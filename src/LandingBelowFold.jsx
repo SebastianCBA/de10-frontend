@@ -1,14 +1,26 @@
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+
+function ExampleStoreLogo({ store }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="shop-logo d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden" style={{ width: 56, height: 56 }}>
+      {store.logo && !failed ? (
+        <img src={store.logo} alt={`${store.shopName} logo`} width="56" height="56"
+          style={{ objectFit: "contain" }} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      ) : (
+        <i className="bi bi-shop fs-3 text-muted" aria-hidden="true" />
+      )}
+    </div>
+  );
+}
+
 export default function LandingBelowFold({
   BRAND_ORANGE,
   formatPlanPrice,
   ejemploRef,
-  shouldLoadEjemplo,
   loadingEjemplo,
-  exampleMain,
-  exampleAlt,
-  resolveImg,
+  exampleStores,
 }) {
 useEffect(() => {
   const backToTopButton = document.getElementById("back-to-top");
@@ -143,6 +155,7 @@ useEffect(() => {
       {/* EJEMPLO REAL */}
       <section
         className="section example-real"
+        hidden={!loadingEjemplo && exampleStores.length === 0}
         id="ejemplo-real"
         ref={ejemploRef}
       >
@@ -165,171 +178,34 @@ useEffect(() => {
             </div>
           </div>
 
-          <div className="row g-4">
-            <div className="col-12 col-lg-6">
-              <div className="example-card p-3 p-md-4 h-100 d-flex flex-column">
-                <div className="d-flex align-items-center justify-content-between example-header flex-wrap gap-3">
-                  <div className="d-flex align-items-center gap-3">
-                    <img
-                        className="shop-logo"
-                        src={
-                            exampleMain.logo
-                            ? resolveImg(exampleMain.logo, "logo")
-                            : "/images/logo-placeholder.svg"
-                        }
-                        alt={`${exampleMain.shopName || "Tienda"} logo`}
-                        width="56"
-                        height="56"
-                        loading="lazy"
-                        decoding="async"
-                        />
-                    <div>
-                      <div className="fw-bold h5 mb-1">
-                        {exampleMain.shopName || "Tienda"}
-                      </div>
-                      {!!exampleMain.phone && (
+          <div className="row g-3 g-md-4">
+            {exampleStores.map(store => (
+              <div className="col-12 col-lg-6" key={store.slug}>
+                <div className="example-card p-3 p-md-4 h-100 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                  <div className="d-flex align-items-center gap-3 flex-grow-1" style={{ minWidth: 0 }}>
+                    <ExampleStoreLogo store={store} />
+                    <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                      <div className="fw-bold h5 mb-1">{store.shopName}</div>
+                      {!!store.phone && (
                         <div className="text-muted small">
-                          WhatsApp:{" "}
-                          <span className="fw-semibold">
-                            {exampleMain.phone}
-                          </span>
+                          WhatsApp: <span className="fw-semibold">{store.phone}</span>
                         </div>
                       )}
                     </div>
                   </div>
-
-                  <a
-                    className="btn btn-lg btn-primary"
-                    href={exampleMain.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <a className="btn btn-lg btn-primary flex-shrink-0"
+                    href={store.url} target="_blank" rel="noopener noreferrer">
                     Visitar tienda
                   </a>
                 </div>
-
-             {/*   <div className="mt-3 flex-grow-1 d-flex flex-column">
-                  {!shouldLoadEjemplo ? (
-                    <div className="text-muted">
-                      Deslizá para ver ejemplos reales.
-                    </div>
-                  ) : loadingEjemplo ? (
-                    <div className="text-muted">
-                      Cargando productos…
-                    </div>
-                  ) : (
-                    <div className="example-strip">
-                      {exampleMain.items.map((it) => (
-                        <div key={it.id} className="example-item">
-                          <div className="example-imgbox">
-                            <img
-                            src={resolveImg(it?.img)}
-                            alt={it?.name || "Producto"}
-                            width="320"
-                            height="320"
-                            loading="lazy"
-                            decoding="async"
-                            />
-                          </div>
-                          <div className="example-item-title">
-                            {it?.name}
-                          </div>
-                          <div className="example-item-price">
-                            ${Number(it?.price || 0).toLocaleString("es-AR")}
-                          </div>
-                        </div>
-                      ))}
-                      {exampleMain.items.length === 0 && (
-                        <div className="text-muted">
-                          Sin productos para mostrar.
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div> */ }
               </div>
-            </div>
-
-            <div className="col-12 col-lg-6">
-              <div className="example-card p-3 p-md-4 h-100 d-flex flex-column">
-                <div className="d-flex align-items-center justify-content-between example-header flex-wrap gap-3">
-                  <div className="d-flex align-items-center gap-3">
-                    <img
-                        className="shop-logo"
-                        src={
-                            exampleMain.logo
-                            ? resolveImg(exampleAlt.logo, "logo")
-                            : "/images/logo-placeholder.svg"
-                        }
-                        alt={`${exampleMain.shopName || "Tienda"} logo`}
-                        width="56"
-                        height="56"
-                        loading="lazy"
-                        decoding="async"
-                        />
-                    <div>
-                      <div className="fw-bold h5 mb-1">
-                        {exampleAlt.shopName || "Tienda"}
-                      </div>
-                      {!!exampleAlt.phone && (
-                        <div className="text-muted small">
-                          WhatsApp:{" "}
-                          <span className="fw-semibold">
-                            {exampleAlt.phone}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <a
-                    className="btn btn-lg btn-primary"
-                    href={exampleAlt.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Visitar tienda
-                  </a>
-                </div>
-
-                {/*<div className="mt-3 flex-grow-1 d-flex flex-column">
-                  {!shouldLoadEjemplo ? (
-                    <div className="text-muted">
-                      Deslizá para ver ejemplos reales.
-                    </div>
-                  ) : loadingEjemplo ? (
-                    <div className="text-muted">
-                      Cargando productos…
-                    </div>
-                  ) : (
-                    <div className="example-strip">
-                      {exampleAlt.items.map((it) => (
-                        <div key={it.id} className="example-item">
-                          <div className="example-imgbox">
-                            <img
-                              src={resolveImg(it?.img)}
-                              alt={it?.name || "Producto"}
-                              loading="lazy"
-                            />
-                          </div>
-                          <div className="example-item-title">
-                            {it?.name}
-                          </div>
-                          <div className="example-item-price">
-                            ${Number(it?.price || 0).toLocaleString("es-AR")}
-                          </div>
-                        </div>
-                      ))}
-                      {exampleAlt.items.length === 0 && (
-                        <div className="text-muted">
-                          Sin productos para mostrar.
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div> */}
+            ))}
+            {loadingEjemplo && exampleStores.length === 0 && (
+              <div className="col-12 text-center text-muted" role="status">
+                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
+                Cargando tiendas…
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
