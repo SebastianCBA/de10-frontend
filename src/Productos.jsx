@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import ProductSortSelect from "./components/ProductSortSelect";
 import Layout from "./Layout";
+import QRCodeModal from "./QRCodeModal";
 import axios from "axios";
 import config from "./config";
 import ModalesProductos from "./ModalesProductos";
@@ -10,6 +11,7 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 
 function Productos() {
   const [productos, setProductos] = useState([]);
+  const [qrProduct, setQrProduct] = useState(null);
   const [busquedaTabla, setBusquedaTabla] = useState("");
   const [sort, setSort] = useState("");
   const listSeq = useRef(0);
@@ -479,6 +481,11 @@ function Productos() {
                         <FaTrash className="me-1" />
                         Eliminar
                       </button>
+                      <button type="button" className="btn btn-sm btn-outline-secondary flex-shrink-0"
+                        title="Código QR" aria-label="Ver código QR del producto"
+                        onClick={() => setQrProduct(producto)}>
+                        <i className="bi bi-qr-code" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -592,6 +599,7 @@ function Productos() {
     }}
     productCtx={variantesCtx}
   />      
+      {qrProduct && <QRCodeModal endpoint={`/my-products/${qrProduct.id}/qr`} name={qrProduct.product?.name || "Producto"} onClose={() => setQrProduct(null)} />}
     </Layout>
   );
 }

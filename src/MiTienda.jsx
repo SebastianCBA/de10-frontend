@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Layout from "./Layout";
+import QRCodeModal from "./QRCodeModal";
 import axios from "axios";
 import config from "./config";
 import { Navigate } from "react-router-dom";
@@ -21,6 +22,8 @@ function MiTienda() {
   };
 
   const { token } = useAuth();
+  const [showQR, setShowQR] = useState(false);
+  const [storeName, setStoreName] = useState("");
 
   const [form, setForm] = useState({
     name: "",
@@ -51,6 +54,7 @@ function MiTienda() {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
+        setStoreName(res.data.name || "Mi tienda");
         const loadedForm = {
           name: res.data.name || "",
           address: res.data.address || "",
@@ -177,6 +181,13 @@ function MiTienda() {
         <p className="text-muted mb-4" style={{ fontSize: "1.1rem" }}>
           Completá la información básica y cómo querés que se vea tu tienda.
         </p>
+
+        <div className="mb-4">
+          <button type="button" className="btn btn-outline-primary" onClick={() => setShowQR(true)}>
+            <i className="bi bi-qr-code me-2" aria-hidden="true" />Código QR de mi tienda
+          </button>
+        </div>
+        {showQR && <QRCodeModal endpoint="/my-pantry/qr" name={storeName || "Mi tienda"} onClose={() => setShowQR(false)} />}
 
         {mensaje && (
           <div
