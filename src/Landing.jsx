@@ -294,7 +294,7 @@ export default function Landing() {
     }, []); 
 
   const formatPlanPrice = () => {
-    return geo?.pricing?.is_argentina ? "AR$19.900" : "US$3.99";
+    return geo?.pricing?.is_argentina ? "AR$6.900" : "US$3.99";
   };
 
     useEffect(() => {
@@ -700,7 +700,7 @@ useEffect(() => {
                           Gratis
                         </span>
                         <span className="small text-muted">
-                          por 15 días — Sin comisiones
+                          hasta 10 productos — Sin comisiones
                         </span>
                       </div>
 
