@@ -62,7 +62,7 @@ function AppRoutes() {
   const location = useLocation();
   const [access, setAccess] = useState(null);
   const [revision, setRevision] = useState(0);
-  const accessKey = `${token}:${location.pathname}:${revision}`;
+  const accessKey = `${token}:${location.pathname}`;
   const checkAccess = Boolean(token) && !["/login", "/registro", "/recuperar", "/suscripcion-exitosa", "/suscripcion-fallida", "/suscripcion-pendiente"].includes(location.pathname) && !location.pathname.startsWith("/reset-password/");
 
   useEffect(() => {
@@ -98,11 +98,11 @@ function AppRoutes() {
         if (!cancelled) setAccess({ key: accessKey, error: true, unauthorized: error.response?.status === 401 });
       });
     return () => { cancelled = true; };
-  }, [checkAccess, accessKey, token]);
+  }, [checkAccess, accessKey, token, revision]);
 
   if (checkAccess && access?.key !== accessKey) return <div className="container py-5">Verificando suscripción…</div>;
   if (checkAccess && access?.unauthorized) return <Navigate to="/login" replace />;
-  if (checkAccess && access?.error) return <div className="container py-5">No se pudo verificar tu suscripción. <button className="btn btn-link" onClick={() => setRevision(value => value + 1)}>Reintentar</button></div>;
+  if (checkAccess && access?.error) return <div className="container py-5">No se pudo verificar tu suscripción. <button className="btn btn-link" onClick={() => { setAccess(null); setRevision(value => value + 1); }}>Reintentar</button></div>;
   if (checkAccess && access?.required && location.pathname !== "/suscripcion") return <Navigate to="/suscripcion" replace />;
 
   if (
