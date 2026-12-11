@@ -64,7 +64,7 @@ export default function Suscripcion() {
 
   /* ───────── UI helpers ───────── */
   if (!token)  return <Navigate to="/login" />;
-  if (loading) return <Layout><div className="container py-5">Cargando…</div></Layout>;
+  if (loading) return <div className="container py-5">Cargando…</div>;
 
   const renderBanner = () => {
     if (!status) return null;
@@ -72,9 +72,11 @@ export default function Suscripcion() {
       <div className="alert alert-success">
         ✅ Tu suscripción está activa. Te quedan {status.daysLeft} días.
       </div>
+    ) : status.free ? (
+      <div className="alert alert-success">{status.message}</div>
     ) : (
       <div className="alert alert-warning">
-        ⚠️ Tu suscripción no está activa. {status.message}
+        ⚠️ {status.message}
       </div>
     );
   };
@@ -146,8 +148,7 @@ export default function Suscripcion() {
   );
 
   /* ───────── render ───────── */
-  return (
-    <Layout>
+  const content = (
       <div className="container py-5">
         <h1 className="mb-3 fw-bold" style={{color:"var(--color-secundario)"}}>
           Suscripción
@@ -158,7 +159,7 @@ export default function Suscripcion() {
         {!status?.active && (
           <>
             <p className="text-muted mb-4" style={{fontSize:"1.1rem"}}>
-              El costo de una nueva suscripción es de <strong>AR$6.900 mensuales</strong>.
+              Tu tienda es gratuita hasta {status?.free_product_limit ?? 10} productos. Para superar ese límite, el plan completo cuesta <strong>AR$6.900 mensuales</strong>.
             </p>
             <button className="btn btn-primary" onClick={iniciarSuscripcion}>
               Suscribirme con Mercado Pago
@@ -170,6 +171,22 @@ export default function Suscripcion() {
 
         {renderPayments()}
       </div>
-    </Layout>
   );
+
+  if (!status || status.subscription_required) {
+    return (
+      <div className="bg-light min-vh-100">
+        <header className="bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
+          <img src="/images/logo.png" alt="de10" width="120" />
+          <button className="btn btn-outline-secondary" onClick={() => {
+            localStorage.removeItem("token");
+            window.location.href = "/login";
+          }}>Salir</button>
+        </header>
+        {content}
+      </div>
+    );
+  }
+
+  return <Layout>{content}</Layout>;
 }
