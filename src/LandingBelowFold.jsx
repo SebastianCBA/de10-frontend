@@ -385,10 +385,10 @@ useEffect(() => {
                 data-aos="fade-up"
                 data-aos-delay="100"
               >
-                Probá gratis los primeros 15 días
+                Tu tienda gratis hasta 10 productos
               </h2>
               <p data-aos="fade-up" data-aos-delay="200">
-                Después, accedé a todos los beneficios por solo{" "}
+                Si necesitás más de 10 productos, accedé al plan completo por solo{" "}
                 <strong>{formatPlanPrice()} por mes</strong>. Podés sumar un dominio
                 personalizado.
               </p>
@@ -404,7 +404,7 @@ useEffect(() => {
               <div className="p-5 rounded-4 price-table popular h-100">
                 <div className="row">
                   <div className="col-md-6">
-                    <h3 className="mb-3">Plan único</h3>
+                    <h3 className="mb-3">Plan completo</h3>
                     <p>
                       Ideal para comercios y servicios que quieren empezar
                       a vender online sin complicaciones.
@@ -422,7 +422,7 @@ useEffect(() => {
                       </Link>
                     </div>
                     <p className="mt-3 small text-muted">
-                      * Gratis por 15 días · Sin tarjeta
+                      * Hasta 10 productos gratis · Sin tarjeta
                     </p>
                   </div>
                   <div className="col-md-6 pricing-features">
