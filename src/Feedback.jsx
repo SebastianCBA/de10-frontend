@@ -1,6 +1,5 @@
 // src/Feedback.jsx
 import React, { useEffect } from "react";
-import Layout from "./Layout";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import config from "./config";
@@ -15,7 +14,7 @@ function Feedback({ tipo }) {
       if (token) {
         axios.get(`${config.apiBaseUrl}/my-pantry/status`, {
           headers: { Authorization: `Bearer ${token}` },
-        });
+        }).catch(() => {});
       }
     }
     // después de 5 s vuelve al dashboard
@@ -44,7 +43,7 @@ function Feedback({ tipo }) {
   const { titulo, detalle, clase } = mensajes[tipo] || mensajes.pending;
 
   return (
-    <Layout>
+    <div className="bg-light min-vh-100">
       <div className="container py-5">
         <div className={`alert ${clase}`} role="alert">
           <h4 className="alert-heading">{titulo}</h4>
@@ -53,7 +52,7 @@ function Feedback({ tipo }) {
           <p className="mb-0">Serás redirigido al panel en unos segundos…</p>
         </div>
       </div>
-    </Layout>
+    </div>
   );
 }
 
