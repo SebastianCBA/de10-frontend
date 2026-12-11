@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import config from "./config";
 import {
   BrowserRouter as Router,
   Routes,
@@ -58,6 +60,50 @@ function AppRoutes() {
   const { token } = useAuth();
   const subdomain = useSubdomain();
   const location = useLocation();
+  const [access, setAccess] = useState(null);
+  const [revision, setRevision] = useState(0);
+  const accessKey = `${token}:${location.pathname}:${revision}`;
+  const checkAccess = Boolean(token) && !["/login", "/registro", "/recuperar", "/suscripcion-exitosa", "/suscripcion-fallida", "/suscripcion-pendiente"].includes(location.pathname) && !location.pathname.startsWith("/reset-password/");
+
+  useEffect(() => {
+    if (!token) return;
+    const interceptor = axios.interceptors.response.use(response => {
+      const url = response.config?.url?.split("?")[0] || "";
+      if (response.config?.method === "post" && /\/my-(custom-)?products$/.test(url)) {
+        setRevision(value => value + 1);
+      }
+      return response;
+    }, error => {
+      if (error.response?.status === 402 && error.response?.data?.code === "SUBSCRIPTION_REQUIRED" && window.location.pathname !== "/suscripcion") {
+        window.location.replace("/suscripcion");
+      }
+      return Promise.reject(error);
+    });
+    const refresh = () => setRevision(value => value + 1);
+    window.addEventListener("focus", refresh);
+    return () => {
+      axios.interceptors.response.eject(interceptor);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [token]);
+
+  useEffect(() => {
+    if (!checkAccess) return;
+    let cancelled = false;
+    axios.get(`${config.apiBaseUrl}/my-pantry/status`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(({ data }) => {
+        if (!cancelled) setAccess({ key: accessKey, required: data.subscription_required === true });
+      })
+      .catch(error => {
+        if (!cancelled) setAccess({ key: accessKey, error: true, unauthorized: error.response?.status === 401 });
+      });
+    return () => { cancelled = true; };
+  }, [checkAccess, accessKey, token]);
+
+  if (checkAccess && access?.key !== accessKey) return <div className="container py-5">Verificando suscripción…</div>;
+  if (checkAccess && access?.unauthorized) return <Navigate to="/login" replace />;
+  if (checkAccess && access?.error) return <div className="container py-5">No se pudo verificar tu suscripción. <button className="btn btn-link" onClick={() => setRevision(value => value + 1)}>Reintentar</button></div>;
+  if (checkAccess && access?.required && location.pathname !== "/suscripcion") return <Navigate to="/suscripcion" replace />;
 
   if (
     subdomain !== "de10" &&
