@@ -208,7 +208,7 @@ function Layout({ children }) {
         {estadoSub && (
           <div
             className={`alert ${
-              estadoSub.active || estadoSub.daysLeft >= 0 ? "alert-info" : "alert-danger"
+              !estadoSub.subscription_required ? "alert-info" : "alert-danger"
             } rounded-0 text-center mb-0`}
           >
             {estadoSub.message}
