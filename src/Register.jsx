@@ -30,6 +30,16 @@ function Register() {
         password_confirmation: passwordConfirmation,
         role: "pantry_owner",
       });
+      // Report only a successful registration, never a form click.
+      try {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "conversion", {
+            send_to: "AW-18641700847/ME5CCLrF784dEO-Ph7lF",
+          });
+        }
+      } catch (trackingError) {
+        console.warn("Google Ads conversion tracking failed", trackingError);
+      }
       navigate("/login", { state: { registroExitoso: true } });
     } catch (err) {
       if (err.response?.data?.errors) {
