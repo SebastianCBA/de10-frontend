@@ -26,7 +26,7 @@ export default function DotiWidget({ subdomain, pantryId }) {
       // Only handle product details from the current store; never allow
       // the widget to navigate the SPA to another tenant or external site.
       if (destination.origin !== window.location.origin ||
-          !/^\\/producto\\/\\d+\\/[a-z0-9-]+\\/?$/.test(destination.pathname) ||
+          !new RegExp("^/producto/[0-9]+/[a-z0-9-]+/?$").test(destination.pathname) ||
           destination.search || destination.hash) {
         return;
       }
