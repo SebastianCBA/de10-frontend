@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 // El widget se carga una sola vez por tienda pública, luego de validar la tienda
 // con la API de de10. No se instala en el dashboard ni en la landing.
 const WIDGET_ID = "wgt_bnmtyqcxfugfnsux9dskjygyrsqnjg6k";
-const WIDGET_SRC = "https://ai.digimates.com.ar/widget/digimates-chat.js?v=1796849571";
+const WIDGET_SRC = "https://ai.digimates.com.ar/widget/digimates-chat.js?v=20261221-spa1";
 
 export default function DotiWidget({ subdomain, pantryId }) {
   const navigate = useNavigate();
