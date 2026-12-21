@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 // El widget se carga una sola vez por tienda pública, luego de validar la tienda
 // con la API de de10. No se instala en el dashboard ni en la landing.
@@ -6,6 +7,37 @@ const WIDGET_ID = "wgt_bnmtyqcxfugfnsux9dskjygyrsqnjg6k";
 const WIDGET_SRC = "https://ai.digimates.com.ar/widget/digimates-chat.js?v=1796849571";
 
 export default function DotiWidget({ subdomain, pantryId }) {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!subdomain) return;
+
+    const handleDotiNavigation = (event) => {
+      const url = event.detail?.url;
+      if (typeof url !== "string") return;
+
+      let destination;
+      try {
+        destination = new URL(url, window.location.href);
+      } catch {
+        return;
+      }
+
+      // Only handle product details from the current store; never allow
+      // the widget to navigate the SPA to another tenant or external site.
+      if (destination.origin !== window.location.origin ||
+          !/^\\/producto\\/\\d+\\/[a-z0-9-]+\\/?$/.test(destination.pathname) ||
+          destination.search || destination.hash) {
+        return;
+      }
+
+      event.preventDefault();
+      navigate(destination.pathname);
+    };
+
+    window.addEventListener("de10:doti:navigate", handleDotiNavigation);
+    return () => window.removeEventListener("de10:doti:navigate", handleDotiNavigation);
+  }, [subdomain, navigate]);
   useEffect(() => {
     if (!subdomain || !Number.isSafeInteger(Number(pantryId)) || Number(pantryId) <= 0) return;
 
