@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import DotiWidget from "./components/DotiWidget";
 import {
   FaShoppingCart,
   FaBars,
@@ -808,6 +809,8 @@ function TiendaLayout() {
             </div>
           </div>
         </div>
+
+        {tienda && <DotiWidget subdomain={subdomain} pantryId={tienda.id} />}
 
         <div className="footer-fijo">
           <img src="/images/logo.fw.png" alt="de10" />
