@@ -31,73 +31,6 @@ export default function Landing() {
   const tiendasEjemplo = ["dantequilodran", "arielajoyas", "carnavefreshgo", "estacionperformance"];
 
   // ------------------------------
-  // A/B test de titulares del HERO
-  // ------------------------------
-  const [abVariant, setAbVariant] = useState("A");
-  useEffect(() => {
-    const qs = new URLSearchParams(window.location.search);
-    const fromQuery = (qs.get("ab") || "").toUpperCase();
-    const normalize = (v) => {
-      if (["A", "B", "C"].includes(v)) return v;
-      if (["1", "2", "3"].includes(v))
-        return String.fromCharCode(64 + Number(v));
-      return null;
-    };
-    const saved = localStorage.getItem("abVariant");
-    const candidate = normalize(fromQuery) || normalize(saved);
-    const chosen =
-      candidate || ["A", "B", "C"][Math.floor(Math.random() * 3)];
-    localStorage.setItem("abVariant", chosen);
-    setAbVariant(chosen);
-  }, []);
-
-  const HERO_VARIANTS = {
-  A: {
-    title: (
-      <>
-        Vendé por WhatsApp con tu{" "}
-        <span className="text-primary">catálogo online</span>
-      </>
-    ),
-    description: (
-      <>
-        Creá tu catálogo en minutos, compartilo con tus clientes y recibí
-        pedidos directo por WhatsApp. Ideal para comercios y servicios.
-      </>
-    ),
-  },
-  B: {
-    title: (
-      <>
-        Catálogo online simple para{" "}
-        <span className="text-primary">vender por WhatsApp</span>
-      </>
-    ),
-    description: (
-      <>
-        Publicá tus productos o servicios, enviá tu link y empezá a recibir
-        pedidos sin comisiones ni complicaciones.
-      </>
-    ),
-  },
-  C: {
-    title: (
-      <>
-        Tu negocio online listo para{" "}
-        <span className="text-primary">recibir pedidos por WhatsApp</span>
-      </>
-    ),
-    description: (
-      <>
-        Creá tu catálogo en minutos y empezá a recibir pedidos por WhatsApp.
-      </>
-    ),
-  },
-};
-
-  const heroCopy = HERO_VARIANTS[abVariant] || HERO_VARIANTS.A;
-
-  // ------------------------------
   // Efectos UI originales
   // ------------------------------
   useEffect(() => {
@@ -469,12 +402,10 @@ useEffect(() => {
         }            
         `}</style>
 
-      <title>
-        Catálogo Online para WhatsApp | de10.app
-      </title>
+      <title>Tu negocio online con Doti, asistente de IA | de10.app</title>
       <meta
         name="description"
-        content="Creá tu catálogo online y recibí pedidos por WhatsApp. Ideal para comercios y servicios que quieren vender sin comisiones."
+        content="Creá tu catálogo gratis hasta 10 productos, recibí pedidos por WhatsApp y sumá a Doti, tu asistente de inteligencia artificial para ayudar a tus clientes."
       />
         <meta
           name="keywords"
@@ -486,11 +417,11 @@ useEffect(() => {
 
         <meta
           property="og:title"
-          content="Vendé por WhatsApp con tu catálogo online"
+          content="Tu negocio online con un asistente de inteligencia artificial | de10.app"
         />
         <meta
           property="og:description"
-          content="Creá tu catálogo online en minutos, compartilo con tus clientes y recibí pedidos por WhatsApp sin comisiones."
+          content="Doti ayuda a tus clientes a encontrar productos y vos recibís pedidos por WhatsApp. Empezá con hasta 10 productos gratis."
         />
         <meta property="og:url" content="https://de10.app/" />
         <meta property="og:type" content="website" />
@@ -676,156 +607,95 @@ useEffect(() => {
         </header>
 
         <main>
-          {/* HERO */}
+          {/* Doti es el diferencial principal. La demo abre una tienda real:
+              no simulamos respuestas de IA dentro de la landing. */}
           <section className="hero__v6 section" id="home">
             <div className="container">
-              <div className="row align-items-center">
-                <div className="col-lg-6 mb-4 mb-lg-0">
-                  <div className="row">
-                    <div className="col-lg-12">
-                      <span
-                        className="hero-subtitle text-uppercase d-inline-block mb-2"
-                        data-aos="fade-up"
-                        data-aos-delay="0"
-                      >
-                        VENDÉ POR WHATSAPP SIN COMPLICACIONES
-                      </span>
-
-                      <div
-                        className="d-flex align-items-center gap-2 mb-2"
-                        data-aos="fade-up"
-                        data-aos-delay="80"
-                      >
-                        <span className="badge rounded-pill text-bg-success">
-                          Gratis
-                        </span>
-                        <span className="small text-muted">
-                          hasta 10 productos — Sin comisiones
-                        </span>
+              <div className="row align-items-center g-5">
+                <div className="col-lg-6" data-aos="fade-up">
+                  <span className="hero-subtitle text-uppercase d-inline-block mb-3">
+                    TU NEGOCIO ONLINE CON INTELIGENCIA ARTIFICIAL
+                  </span>
+                  <div className="d-flex align-items-center gap-2 flex-wrap mb-3">
+                    <span className="badge rounded-pill text-bg-success">Hasta 10 productos gratis</span>
+                    <span className="small text-muted">Catálogo y pedidos por WhatsApp</span>
+                  </div>
+                  <h1 className="hero-title fw-bold mb-3" style={{ maxWidth: "none" }}>
+                    Un asistente que ayuda a <span className="text-primary">vender en tu negocio</span>
+                  </h1>
+                  <p className="hero-description text-muted mb-4">
+                    Conocé a <strong>Doti</strong>: conversa con tus clientes, los ayuda a encontrar
+                    productos y les muestra opciones reales de tu catálogo. Vos recibís sus pedidos
+                    por WhatsApp. Todo desde tu propio negocio online.
+                  </p>
+                  <div className="d-flex flex-wrap gap-3 mb-4">
+                    <Link to="/registro" className="btn btn-lg btn-primary px-4 fw-bold">
+                      Crear mi negocio gratis
+                    </Link>
+                    <a
+                      href="https://elite.de10.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-lg btn-outline-dark px-4 fw-semibold"
+                    >
+                      Probar Doti en una tienda real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                  <ul className="list-unstyled mb-0">
+                    <li className="mb-2"><i className="bi bi-check-circle-fill me-2" style={{ color: BRAND_ORANGE }} aria-hidden="true"></i>Publicá tus productos y variantes.</li>
+                    <li className="mb-2"><i className="bi bi-check-circle-fill me-2" style={{ color: BRAND_ORANGE }} aria-hidden="true"></i>Doti ayuda a tus clientes a elegir.</li>
+                    <li><i className="bi bi-check-circle-fill me-2" style={{ color: BRAND_ORANGE }} aria-hidden="true"></i>Recibí consultas y pedidos por WhatsApp.</li>
+                  </ul>
+                </div>
+                <div className="col-lg-6" data-aos="fade-in" data-aos-delay="100">
+                  <div className="mx-auto" style={{
+                    maxWidth: 485,
+                    borderRadius: 26,
+                    background: "#fff",
+                    border: "1px solid #e8eaf0",
+                    boxShadow: "0 24px 70px rgba(17,24,39,.13)",
+                    overflow: "hidden",
+                  }}>
+                    <div className="d-flex gap-3 align-items-center px-4 py-3" style={{ borderBottom: "1px solid #eef0f4" }}>
+                      <div style={{
+                        width: 52, height: 52, borderRadius: 16,
+                        display: "grid", placeItems: "center", background: "#fff1e9",
+                        fontSize: 27,
+                      }} aria-hidden="true">🤖</div>
+                      <div className="flex-grow-1">
+                        <strong className="d-block" style={{ color: "#172033", fontSize: 18 }}>Doti</strong>
+                        <span className="text-muted small">Tu asistente de compras</span>
                       </div>
-
-                      <h1
-                        className="hero-title mb-3 fw-bold"
-                        data-aos="fade-up"
-                        data-aos-delay="100"
-                        style={{ maxWidth: "none" }}
-                      >
-                        {heroCopy.title}
-                      </h1>
-
-                      <p
-                        className="hero-description mb-4 text-muted"
-                        data-aos="fade-up"
-                        data-aos-delay="200"
-                      >
-                        {heroCopy.description}{" "}
-                        <Link
-                          to="/vender-por-whatsapp"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          Cómo vender por WhatsApp
-                        </Link>{" "}
-                        y{" "}
-                        <Link
-                          to="/catalogo-digital"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          crear un catálogo digital
-                        </Link>
-                        {" "}
-                        y{" "}
-                        <Link
-                          to="/tienda-online-ahora"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          crear una tienda online ahora
-                        </Link>                      
-                        {" "}y{" "}
-                        <Link
-                          to="/vender-por-internet-sin-pagina-web"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          vender por internet sin página web
-                        </Link>
-                        {" "}y{" "}
-                        <Link
-                          to="/empezar-a-vender-online"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          empezar a vender online
-                        </Link>  
-                        {" "}y{" "}
-                        <Link
-                          to="/herramientas-para-vender-por-whatsapp"
-                          className="fw-semibold text-decoration-none"
-                        >
-                          comparar herramientas para vender por WhatsApp
-                        </Link>  
-                        </p>
-                      <ul
-                        className="list-unstyled mb-4"
-                        data-aos="fade-up"
-                        data-aos-delay="300"
-                      >
-                        <li className="mb-2">
-                          <i
-                            className="bi bi-cart-check-fill me-2"
-                            style={{ color: BRAND_ORANGE }}
-                          ></i>
-                          Carrito y pedidos directos por WhatsApp
-                        </li>
-                        <li className="mb-2">
-                          <i
-                            className="bi bi-image me-2"
-                            style={{ color: BRAND_ORANGE }}
-                          ></i>
-                          Catálogo propio con imágenes optimizadas
-                        </li>
-                        <li className="mb-2">
-                          <i
-                            className="bi bi-globe2 me-2"
-                            style={{ color: BRAND_ORANGE }}
-                          ></i>
-                          Subdominio gratis — podés sumar dominio propio
-                        </li>
-                      </ul>
-
-                      <div
-                        data-aos="fade-up"
-                        data-aos-delay="400"
-                      >
-                        <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap mt-4">
-                          <a
-                            href="http://demo.de10.app"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-lg btn-primary px-4"
-                            style={{ fontWeight: "bold" }}
-                          >
-                            Ver ejemplo real
-                          </a>
-                          <Link
-                            to="/registro"
-                            className="btn btn-lg btn-primary px-4"
-                            style={{ fontWeight: "bold" }}
-                          >
-                            Crear mi catálogo ahora!
-                          </Link>
+                      <span className="badge rounded-pill text-bg-success">Demo</span>
+                    </div>
+                    <div className="p-4" style={{ background: "#f5f7fb" }}>
+                      <p className="small text-secondary mb-3">Así es como Doti puede ayudar a un comprador:</p>
+                      <div className="d-flex justify-content-end mb-3">
+                        <div style={{
+                          background: BRAND_ORANGE, color: "#fff", borderRadius: "16px 16px 4px 16px",
+                          padding: "11px 16px", maxWidth: "83%",
+                        }}>Tenés relojes para hombre?</div>
+                      </div>
+                      <div className="d-flex justify-content-start mb-3">
+                        <div style={{
+                          background: "#fff", color: "#263247", border: "1px solid #e4e9f1",
+                          borderRadius: "16px 16px 16px 4px", padding: "12px 16px",
+                          maxWidth: "91%", boxShadow: "0 6px 20px rgba(0,0,0,.04)",
+                        }}>
+                          Claro! Puedo mostrarte los relojes disponibles y ayudarte a elegir el que más te guste.
+                          <div className="mt-3 px-3 py-2 rounded-3 fw-semibold" style={{
+                            background: "#eff6ff", color: "#2454a6", border: "1px solid #cfe0f8",
+                          }}>Ver productos de la tienda →</div>
                         </div>
                       </div>
+                      <p className="text-muted small mb-0">Ejemplo ilustrativo. Probá una conversación real en la tienda de demostración.</p>
+                    </div>
+                    <div className="p-3 text-center">
+                      <a href="https://elite.de10.app/" target="_blank" rel="noopener noreferrer" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
+                        Conversar con Doti ahora <i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                      </a>
                     </div>
                   </div>
-                </div>
-
-                {/* HERO visual */}
-                <div
-                  className="col-lg-6 text-center mb-4 mb-lg-0"
-                  data-aos="fade-in"
-                  data-aos-delay="200"
-                >
-                  <Suspense fallback={<div style={{ minHeight: 360 }} />}>
-                    <HeroStorePreview />
-                  </Suspense>
                 </div>
               </div>
             </div>
