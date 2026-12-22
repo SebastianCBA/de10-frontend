@@ -632,13 +632,8 @@ useEffect(() => {
                     <Link to="/registro" className="btn btn-lg btn-primary px-4 fw-bold">
                       Crear mi negocio gratis
                     </Link>
-                    <a
-                      href="https://elite.de10.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-lg btn-outline-dark px-4 fw-semibold"
-                    >
-                      Probar Doti en una tienda real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    <a href="#como-funciona" className="btn btn-lg btn-outline-dark px-4 fw-semibold">
+                      Conocer cómo funciona <i className="bi bi-arrow-down ms-1" aria-hidden="true"></i>
                     </a>
                   </div>
                   <ul className="list-unstyled mb-0">
@@ -669,7 +664,7 @@ useEffect(() => {
                       <span className="badge rounded-pill text-bg-success">Demo</span>
                     </div>
                     <div className="p-4" style={{ background: "#f5f7fb" }}>
-                      <p className="small text-secondary mb-3">Así es como Doti puede ayudar a un comprador:</p>
+                      <p className="small text-secondary mb-3">Ejemplo ilustrativo de cómo Doti puede ayudar a un comprador:</p>
                       <div className="d-flex justify-content-end mb-3">
                         <div style={{
                           background: BRAND_ORANGE, color: "#fff", borderRadius: "16px 16px 4px 16px",
@@ -688,12 +683,12 @@ useEffect(() => {
                           }}>Ver productos de la tienda →</div>
                         </div>
                       </div>
-                      <p className="text-muted small mb-0">Ejemplo ilustrativo. Probá una conversación real en la tienda de demostración.</p>
+                      <p className="text-muted small mb-0">La conversación es ilustrativa; no es un chat activo.</p>
                     </div>
                     <div className="p-3 text-center">
-                      <a href="https://elite.de10.app/" target="_blank" rel="noopener noreferrer" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
-                        Conversar con Doti ahora <i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                      </a>
+                      <Link to="/registro" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
+                        Crear mi catálogo gratis <i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                      </Link>
                     </div>
                   </div>
                 </div>
