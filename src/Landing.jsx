@@ -20,6 +20,7 @@ const HeroStorePreview = lazy(() => import("./HeroStorePreview"));
 const NEGOCIOS_DESTACADOS = [
   { nombre: "Dante Quilodrán", url: "https://dantequilodran.de10.app/" },
   { nombre: "Ariela Joyas", url: "https://arielajoyas.de10.app/" },
+  { nombre: "Carnave Fresh Go", url: "https://carnavefreshgo.de10.app/" },
   { nombre: "Estación Performance", url: "https://estacionperformance.de10.app/" },
 ];
 
@@ -33,22 +34,12 @@ export default function Landing() {
   const navigate = useNavigate();
   const BRAND_ORANGE = "#ff6f2c";
 
-  // Vidriera rotativa de negocios reales. No se presenta como demostración de Doti.
-  const [negocioDestacadoIndex, setNegocioDestacadoIndex] = useState(0);
+  // Elegir una tienda por visita y mantenerla fija mientras la landing esté montada.
+  // No hay temporizadores ni rotación visual durante la navegación.
+  const [negocioDestacadoIndex] = useState(
+    () => Math.floor(Math.random() * NEGOCIOS_DESTACADOS.length)
+  );
   const negocioDestacado = NEGOCIOS_DESTACADOS[negocioDestacadoIndex];
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (reducedMotion?.matches) return;
-
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== "hidden") {
-        setNegocioDestacadoIndex((index) => (index + 1) % NEGOCIOS_DESTACADOS.length);
-      }
-    }, 8000);
-
-    return () => window.clearInterval(timer);
-  }, []);
 
   // 👉 Tiendas reales de ejemplo
   const tiendasEjemplo = ["dantequilodran", "arielajoyas", "carnavefreshgo", "estacionperformance"];
@@ -663,21 +654,6 @@ useEffect(() => {
                     >
                       Ver {negocioDestacado.nombre} <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
                     </a>
-                  </div>
-                  <div className="d-flex flex-wrap align-items-center gap-2 mb-4" aria-label="Negocios reales destacados">
-                    <span className="small text-muted me-1">Negocios reales:</span>
-                    {NEGOCIOS_DESTACADOS.map((negocio, index) => (
-                      <button
-                        type="button"
-                        key={negocio.url}
-                        onClick={() => setNegocioDestacadoIndex(index)}
-                        aria-pressed={negocioDestacadoIndex === index}
-                        className={negocioDestacadoIndex === index ? "btn btn-sm btn-dark" : "btn btn-sm btn-outline-secondary"}
-                        style={{ borderRadius: 999 }}
-                      >
-                        {negocio.nombre}
-                      </button>
-                    ))}
                   </div>
                   <ul className="list-unstyled mb-0">
                     <li className="mb-2"><i className="bi bi-check-circle-fill me-2" style={{ color: BRAND_ORANGE }} aria-hidden="true"></i>Publicá tus productos y variantes.</li>
