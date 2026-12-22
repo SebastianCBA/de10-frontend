@@ -632,8 +632,13 @@ useEffect(() => {
                     <Link to="/registro" className="btn btn-lg btn-primary px-4 fw-bold">
                       Crear mi negocio gratis
                     </Link>
-                    <a href="#como-funciona" className="btn btn-lg btn-outline-dark px-4 fw-semibold">
-                      Conocer cómo funciona <i className="bi bi-arrow-down ms-1" aria-hidden="true"></i>
+                    <a
+                      href="https://dantequilodran.de10.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-lg btn-outline-dark px-4 fw-semibold"
+                    >
+                      Ver un negocio real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
                     </a>
                   </div>
                   <ul className="list-unstyled mb-0">
@@ -686,9 +691,9 @@ useEffect(() => {
                       <p className="text-muted small mb-0">La conversación es ilustrativa; no es un chat activo.</p>
                     </div>
                     <div className="p-3 text-center">
-                      <Link to="/registro" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
-                        Crear mi catálogo gratis <i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                      </Link>
+                      <a href="https://arielajoyas.de10.app/" target="_blank" rel="noopener noreferrer" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
+                        Conocer otro negocio real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                      </a>
                     </div>
                   </div>
                 </div>
