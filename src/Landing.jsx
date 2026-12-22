@@ -17,6 +17,12 @@ import { Helmet } from "react-helmet-async";
 const LandingBelowFold = lazy(() => import("./LandingBelowFold"));
 const HeroStorePreview = lazy(() => import("./HeroStorePreview"));
 
+const NEGOCIOS_DESTACADOS = [
+  { nombre: "Dante Quilodrán", url: "https://dantequilodran.de10.app/" },
+  { nombre: "Ariela Joyas", url: "https://arielajoyas.de10.app/" },
+  { nombre: "Estación Performance", url: "https://estacionperformance.de10.app/" },
+];
+
 // Libs JS
 //import GLightbox from "glightbox";
 //import Swiper from "swiper";
@@ -26,6 +32,23 @@ const HeroStorePreview = lazy(() => import("./HeroStorePreview"));
 export default function Landing() {
   const navigate = useNavigate();
   const BRAND_ORANGE = "#ff6f2c";
+
+  // Vidriera rotativa de negocios reales. No se presenta como demostración de Doti.
+  const [negocioDestacadoIndex, setNegocioDestacadoIndex] = useState(0);
+  const negocioDestacado = NEGOCIOS_DESTACADOS[negocioDestacadoIndex];
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (reducedMotion?.matches) return;
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "hidden") {
+        setNegocioDestacadoIndex((index) => (index + 1) % NEGOCIOS_DESTACADOS.length);
+      }
+    }, 8000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   // 👉 Tiendas reales de ejemplo
   const tiendasEjemplo = ["dantequilodran", "arielajoyas", "carnavefreshgo", "estacionperformance"];
@@ -633,13 +656,28 @@ useEffect(() => {
                       Crear mi negocio gratis
                     </Link>
                     <a
-                      href="https://dantequilodran.de10.app/"
+                      href={negocioDestacado.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-lg btn-outline-dark px-4 fw-semibold"
                     >
-                      Ver un negocio real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                      Ver {negocioDestacado.nombre} <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
                     </a>
+                  </div>
+                  <div className="d-flex flex-wrap align-items-center gap-2 mb-4" aria-label="Negocios reales destacados">
+                    <span className="small text-muted me-1">Negocios reales:</span>
+                    {NEGOCIOS_DESTACADOS.map((negocio, index) => (
+                      <button
+                        type="button"
+                        key={negocio.url}
+                        onClick={() => setNegocioDestacadoIndex(index)}
+                        aria-pressed={negocioDestacadoIndex === index}
+                        className={negocioDestacadoIndex === index ? "btn btn-sm btn-dark" : "btn btn-sm btn-outline-secondary"}
+                        style={{ borderRadius: 999 }}
+                      >
+                        {negocio.nombre}
+                      </button>
+                    ))}
                   </div>
                   <ul className="list-unstyled mb-0">
                     <li className="mb-2"><i className="bi bi-check-circle-fill me-2" style={{ color: BRAND_ORANGE }} aria-hidden="true"></i>Publicá tus productos y variantes.</li>
@@ -691,8 +729,8 @@ useEffect(() => {
                       <p className="text-muted small mb-0">La conversación es ilustrativa; no es un chat activo.</p>
                     </div>
                     <div className="p-3 text-center">
-                      <a href="https://arielajoyas.de10.app/" target="_blank" rel="noopener noreferrer" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
-                        Conocer otro negocio real <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                      <a href={negocioDestacado.url} target="_blank" rel="noopener noreferrer" className="fw-semibold text-decoration-none" style={{ color: "#ed6728" }}>
+                        Visitar {negocioDestacado.nombre} <i className="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
